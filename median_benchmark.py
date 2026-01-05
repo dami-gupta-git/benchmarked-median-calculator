@@ -3,8 +3,8 @@ import random
 import heapq
 from functools import wraps
 
-
-def generate_test_file(filename, n=10000000):
+def generate_test_file(filename, n=100000):
+#def generate_test_file(filename, n=10000000):
     """Generate a test file with random numbers"""
     print(f"Generating test file with {n} numbers...")
     with open(filename, 'w') as f:
@@ -205,7 +205,7 @@ if __name__ == "__main__":
     filename = "numbers.txt"
 
     # Generate test file
-    generate_test_file(filename, n=10000000)  # Adjust size as needed
+    generate_test_file(filename, n=100000)  # Adjust size as needed
 
     # Read numbers
     print("Reading numbers from file...")
@@ -247,3 +247,8 @@ if __name__ == "__main__":
     print("=" * 50)
     for method, time_taken in sorted(times.items(), key=lambda x: x[1]):
         print(f"{method:20s}: {time_taken:.4f} seconds")
+
+    # Returns (key, value)
+    min_key, min_val = min(times.items(), key=lambda item: item[1])
+
+    print(f"\n\nMin value is for method {min_key}, at: {min_val:.4f} seconds")
